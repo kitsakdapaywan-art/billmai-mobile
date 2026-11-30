@@ -45,7 +45,7 @@ dialog{border:0;border-radius:14px;width:min(520px,94vw);max-height:90dvh;paddin
 <div class="toast" id="toast"></div>
 <dialog id="dlg"><div id="dlgBody"></div><button class="btn full" onclick="dlg.close()">ปิด</button></dialog>
 <script>
-const VERSION='1.0.0';
+const VERSION='1.1.0';
 const $=s=>document.querySelector(s), app=$('#app'), dlg=$('#dlg');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -56,6 +56,20 @@ function localDT(d=new Date()){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-
 function thDate(s){if(!s)return '';const d=new Date(s);return d.toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'})}
 function thTime(s){if(!s)return '';const d=new Date(s);return pad(d.getHours())+':'+pad(d.getMinutes())+' น.'}
 function thShort(s){if(!s)return '';return new Date(s).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})}
+
+/* ---------- เวลาจากชื่อไฟล์กล้องติดรถ ----------
+ รองรับ เช่น NO20261130-153012-000123F.MP4 (70mai), 2026_1130_153012_001F.MP4 (VIOFO),
+ 20261130153012_0060.mp4 (DDPAI), FILE261130-153012F.MP4 (ปี 2 หลัก), VID_20261130_153012.mp4 */
+function timeFromName(name){
+ const n=String(name||'');
+ let m=n.match(/(20\d{2})[_.-]?(\d{2})[_.-]?(\d{2})[_\-T ]?(\d{2})[_.:-]?(\d{2})[_.:-]?(\d{2})/);
+ if(!m){const k=n.match(/(?:^|[^\d])(\d{2})(\d{2})(\d{2})[_-](\d{2})(\d{2})(\d{2})(?!\d)/);if(k)m=[k[0],'20'+k[1],k[2],k[3],k[4],k[5],k[6]]}
+ if(!m)return null;
+ const [y,mo,d,h,mi,se]=m.slice(1).map(Number);
+ if(mo<1||mo>12||d<1||d>31||h>23||mi>59||se>59)return null;
+ const t=new Date(y,mo-1,d,h,mi,se);
+ if(t.getMonth()!==mo-1||t>Date.now()+864e5||y<2010)return null;
+ return t}
 
 /* ---------- ฐานความผิด ---------- */
 const LAW_CAR='พ.ร.บ.รถยนต์ พ.ศ. 2522', LAW_LT='พ.ร.บ.การขนส่งทางบก พ.ศ. 2522';
@@ -110,7 +124,7 @@ function setTab(t){document.querySelectorAll('nav.tabs button').forEach(b=>b.cla
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.tab==='list'?'':'#'+b.dataset.tab});
 window.addEventListener('hashchange',route);
 async function route(){freeUrls();window.scrollTo(0,0);const h=location.hash.slice(1);const [v,id]=h.split('/');
- if(v==='new'){setTab('new');return editView(null)}
+ if(v==='new'){setTab('new');return editView(null,id==='shared')}
  if(v==='edit'){setTab('');return editView(id)}
  if(v==='case'){setTab('');return caseView(id)}
  if(v==='file'){setTab('');return fileView(id)}
@@ -141,7 +155,7 @@ async function listView(){
 
 /* ---------- ฟอร์มบันทึก/แก้ไข ---------- */
 let pendingFiles=[], removedMedia=[];
-async function editView(id){
+async function editView(id,shared){
  pendingFiles=[];removedMedia=[];
  const c=id?await getCase(id):{id:uid(),created:new Date().toISOString(),status:'draft',when:localDT(),sharePct:50,history:[]};
  if(!c){location.hash='';return}
@@ -149,7 +163,7 @@ async function editView(id){
  app.innerHTML=`<form id="f" class="card"><h2>${id?'แก้ไขเคส':'บันทึกการกระทำผิด'}</h2>
  <h3>1. หลักฐาน (รูป/วิดีโอ)</h3><p class="muted">ต้องเห็นการกระทำผิด เลขทะเบียน และตัวรถชัดเจน กรมแนะนำวิดีโอ .mp4</p>
  <div class="pick"><label>📷 ถ่ายรูป<input type="file" accept="image/*" capture="environment" multiple id="inPhoto"></label><label>🎥 ถ่ายวิดีโอ<input type="file" accept="video/*" capture="environment" id="inVideo"></label><label>🖼️ เลือกจากคลัง<input type="file" accept="image/*,video/*" multiple id="inLib"></label></div>
- <div class="media" id="mediaBox"></div><p class="muted" id="mediaNote"></p>
+ <p class="muted">🚗 คลิปกล้องติดรถยนต์: โหลดคลิปจากแอปของกล้องลงเครื่องก่อน แล้วกด "เลือกจากคลัง" แอปจะอ่านวันเวลาจากชื่อไฟล์ให้</p><div class="media" id="mediaBox"></div><p class="muted" id="mediaNote"></p>
  <h3>2. ความผิดที่พบ</h3>
  <label>ประเภทความผิด<select id="offence" required><option value="">— เลือก —</option>${OFFENCES.map(o=>`<option value="${o[0]}" ${c.offence===o[0]?'selected':''}>${esc(o[1])}</option>`).join('')}</select></label>
  <label id="otherBox" ${c.offence==='other'?'':'hidden'}>ระบุความผิด<input id="offenceOther" value="${esc(c.offenceOther)}"></label>
@@ -180,8 +194,12 @@ async function editView(id){
   const vids=items.filter(m=>m.type.startsWith('video/'));const nonMp4=vids.some(m=>m.type!=='video/mp4');
   $('#mediaNote').textContent=items.length?`${items.length} ไฟล์`+(nonMp4?' · มีวิดีโอที่ไม่ใช่ .mp4 (เช่น .mov จาก iPhone) ถ้าเว็บกรมไม่รับ ให้แปลงเป็น .mp4 ก่อนส่ง':''):'';
  };draw();
- const add=async files=>{for(const file of files){pendingFiles.push({id:uid(),type:file.type||'application/octet-stream',name:file.name||'file',size:file.size,blob:file,taken:file.lastModified?new Date(file.lastModified).toISOString():null});
-   if(!id&&pendingFiles.length===1&&file.lastModified&&Date.now()-file.lastModified>5*60e3){f.when.value=localDT(new Date(file.lastModified));toast('ตั้งเวลาเกิดเหตุตามเวลาของไฟล์แล้ว')}}draw()};
+ let whenSet=false;f.when.addEventListener('input',()=>whenSet=true);
+ const add=async files=>{for(const file of files){const nt=timeFromName(file.name);pendingFiles.push({id:uid(),type:file.type||'application/octet-stream',name:file.name||'file',size:file.size,blob:file,taken:nt?nt.toISOString():file.lastModified?new Date(file.lastModified).toISOString():null});
+   if(id||whenSet)continue;
+   if(nt){f.when.value=localDT(nt);whenSet=true;toast('ตั้งเวลาเกิดเหตุจากชื่อไฟล์กล้องแล้ว: '+thShort(nt)+' '+thTime(nt))}
+   else if(pendingFiles.length===1&&file.lastModified&&Date.now()-file.lastModified>5*60e3){f.when.value=localDT(new Date(file.lastModified));toast('ตั้งเวลาเกิดเหตุตามเวลาของไฟล์แล้ว')}}draw()};
+ if(shared){const sh=await kvGet('shared');if(sh&&sh.length){await kvSet('shared',[]);add(sh)}}
  ['inPhoto','inVideo','inLib'].forEach(i=>$('#'+i).onchange=e=>{add([...e.target.files]);e.target.value=''});
  $('#gps').onclick=()=>{if(!navigator.geolocation)return toast('เครื่องนี้ไม่รองรับ GPS');$('#gpsTxt').textContent='กำลังหาตำแหน่ง…';
   navigator.geolocation.getCurrentPosition(p=>{c.lat=+p.coords.latitude.toFixed(6);c.lng=+p.coords.longitude.toFixed(6);c.acc=Math.round(p.coords.accuracy);$('#gpsTxt').innerHTML=`${c.lat}, ${c.lng} (±${c.acc} ม.) <a href="https://maps.google.com/?q=${c.lat},${c.lng}" target="_blank" rel="noopener">ดูแผนที่</a>`},
