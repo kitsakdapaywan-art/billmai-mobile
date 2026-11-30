@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#b4361f"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="แจ้งเบาะแส"><title>แจ้งเบาะแส 1584</title>
+<style>
+:root{--bg:#f7f5f2;--card:#fff;--ink:#1f2328;--mute:#667085;--line:#e3ddd5;--red:#b4361f;--red2:#fbeae6;--green:#1d7a46;--green2:#e3f4ea;--amber:#a15c00;--amber2:#fff1d6;--blue:#2457a8;--blue2:#e6eefb}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Leelawadee UI","Noto Sans Thai",Tahoma,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+header{background:var(--red);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:5}header h1{margin:0;font-size:19px;display:flex;align-items:center;gap:8px}header small{opacity:.85;font-size:12px;display:block}
+main{max-width:720px;margin:auto;padding:14px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:14px 0 6px;color:var(--red)}p{margin:6px 0}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 0}label small{font-weight:400;color:var(--mute)}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:10px 11px;border:1px solid #d3ccc2;border-radius:9px;background:#fff;min-width:0}textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #d3ccc2;background:#fff;border-radius:9px;padding:9px 13px;font-weight:600;text-decoration:none;color:var(--ink)}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}.btn.full{width:100%;margin-top:14px;padding:13px}.btn.sm{padding:5px 10px;font-size:13px}.btn.ghost{border-color:transparent;background:transparent;color:var(--red)}
+.btn.danger{color:#a32020;border-color:#f0c5c5}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}
+.muted{color:var(--mute);font-size:13px}.hint{background:var(--amber2);color:#6b3f00;border-radius:9px;padding:9px 11px;font-size:13px;margin:8px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}.stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums}.stat span{font-size:12px;color:var(--mute)}
+.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none}.filters button{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-size:13px}.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.case{display:flex;gap:12px;align-items:stretch;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.thumb{flex:none;width:72px;height:72px;border-radius:9px;background:#eee center/cover;display:grid;place-items:center;color:#999;font-size:12px;overflow:hidden}
+.case .info{flex:1;min-width:0}.case .plate{font-weight:700;font-size:16px}.case .off{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{display:inline-block;font-size:12px;border-radius:99px;padding:1px 9px;font-weight:600;background:#eee}
+.s-draft{background:#eee;color:#444}.s-submitted{background:var(--blue2);color:var(--blue)}.s-review{background:var(--amber2);color:var(--amber)}.s-closed{background:#efe6fb;color:#6a3ab0}.s-paid{background:#e3f1f4;color:#11697a}.s-received{background:var(--green2);color:var(--green)}.s-rejected{background:var(--red2);color:#8c2a17}
+.media{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.media figure{margin:0;position:relative;aspect-ratio:1;border-radius:9px;overflow:hidden;background:#222}.media img,.media video{width:100%;height:100%;object-fit:cover;display:block}.media figcaption{position:absolute;left:0;right:0;bottom:0;background:#000a;color:#fff;font-size:11px;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.media .x{position:absolute;top:4px;right:4px;border:0;border-radius:50%;width:26px;height:26px;background:#000b;color:#fff;font-size:15px;line-height:1}
+.pick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}.pick label{margin:0;text-align:center;border:1px dashed #c9a89f;color:var(--red);border-radius:9px;padding:10px 4px;font-size:13px;cursor:pointer;background:#fffaf8}.pick input{display:none}
+.copyline{display:flex;gap:8px;align-items:flex-start;border-bottom:1px solid #f0ebe4;padding:8px 0}.copyline .k{flex:none;width:96px;font-size:13px;color:var(--mute)}.copyline .v{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}.copyline button{flex:none}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:6px 0}.check input{width:auto;margin:3px 0 0}
+.steps{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px}.steps span{font-size:12px;padding:2px 8px;border-radius:99px;background:#f1ece6;color:#8b8178}.steps span.done{background:var(--green2);color:var(--green)}.steps span.now{background:var(--red);color:#fff}
+.money{font-variant-numeric:tabular-nums}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1fr;padding-bottom:env(safe-area-inset-bottom);z-index:5}nav.tabs button{border:0;background:none;padding:8px 4px 9px;font-size:12px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:1px}nav.tabs button.on{color:var(--red);font-weight:700}nav.tabs svg{width:24px;height:24px}
+nav.tabs .plus span{display:grid;place-items:center;width:44px;height:44px;margin-top:-20px;border-radius:50%;background:var(--red);color:#fff;box-shadow:0 3px 10px #b4361f55}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:99px;font-size:14px;z-index:9;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+dialog{border:0;border-radius:14px;width:min(520px,94vw);max-height:90dvh;padding:16px}dialog::backdrop{background:#0007}
+.viewer{max-width:100%;max-height:70dvh;display:block;margin:auto}
+@media(max-width:380px){.two{grid-template-columns:1fr}.stats b{font-size:16px}}
+[hidden]{display:none!important}
+</style></head><body>
+<header><h1><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>แจ้งเบาะแส 1584</h1><small>บันทึกความผิดบนถนน เพื่อขอรับส่วนแบ่งค่าปรับ กรมการขนส่งทางบก</small></header>
+<main id="app"></main>
+<nav class="tabs"><button data-tab="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg>เคสทั้งหมด</button><button data-tab="new" class="plus"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></span>บันทึกใหม่</button><button data-tab="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>ผู้แจ้ง/ตั้งค่า</button></nav>
+<div class="toast" id="toast"></div>
+<dialog id="dlg"><div id="dlgBody"></div><button class="btn full" onclick="dlg.close()">ปิด</button></dialog>
+<script>
+const VERSION='1.0.0';
+const $=s=>document.querySelector(s), app=$('#app'), dlg=$('#dlg');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const baht=n=>(Number(n)||0).toLocaleString('th-TH',{minimumFractionDigits:0,maximumFractionDigits:2});
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),1800)}
+function pad(n){return String(n).padStart(2,'0')}
+function localDT(d=new Date()){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
+function thDate(s){if(!s)return '';const d=new Date(s);return d.toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'})}
+function thTime(s){if(!s)return '';const d=new Date(s);return pad(d.getHours())+':'+pad(d.getMinutes())+' น.'}
+function thShort(s){if(!s)return '';return new Date(s).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})}
+
+/* ---------- ฐานความผิด ---------- */
+const LAW_CAR='พ.ร.บ.รถยนต์ พ.ศ. 2522', LAW_LT='พ.ร.บ.การขนส่งทางบก พ.ศ. 2522';
+const OFFENCES=[
+ ['smoke','รถควันดำเกินมาตรฐาน','ทั้งสองฉบับ (ตามประเภทรถ)','ถ่ายให้เห็นควันออกจากท่อชัด ๆ ต่อเนื่อง และเห็นป้ายทะเบียนในคลิปเดียวกัน'],
+ ['noise','เสียงดังเกินมาตรฐาน / ท่อไอเสียดัดแปลง',LAW_CAR,'ถ่ายเป็นวิดีโอให้ได้ยินเสียง และเห็นป้ายทะเบียน'],
+ ['modify','ดัดแปลงสภาพรถโดยไม่ได้รับอนุญาต (ยกสูง/โหลดเตี้ย/เปลี่ยนตัวถัง ฯลฯ)',LAW_CAR,'ถ่ายให้เห็นส่วนที่ดัดแปลงและป้ายทะเบียน'],
+ ['light','ไฟหน้า/ไฟท้าย/ไฟส่องสว่าง ผิดกฎหมาย (สีผิด ไฟวับวาบ ไฟซีนอนแยงตา)',LAW_CAR,'ถ่ายตอนเปิดไฟ ให้เห็นสีไฟและป้ายทะเบียน'],
+ ['wheel','ล้อ/ยางล้นออกนอกตัวรถ',LAW_CAR,'ถ่ายจากด้านหน้าหรือด้านหลังให้เห็นล้อเลยตัวถัง และป้ายทะเบียน'],
+ ['plate','ปิดบัง ดัดแปลง หรือไม่ติดแผ่นป้ายทะเบียน / ป้ายไม่ใช่ของกรม',LAW_CAR,'ถ่ายให้เห็นสภาพป้าย และตัวรถ (สี ยี่ห้อ รุ่น) ให้ชัด'],
+ ['film','ติดฟิล์มกรองแสงทึบเกินกำหนด / วัสดุบังสายตา',LAW_CAR,'ถ่ายให้เห็นกระจกทึบ และป้ายทะเบียน'],
+ ['nopass','รถโดยสาร/แท็กซี่ ปฏิเสธไม่รับผู้โดยสาร หรือทิ้งผู้โดยสาร',LAW_LT,'บันทึกวิดีโอขณะเกิดเหตุ ให้เห็นทะเบียนรถหรือเลขข้างรถ'],
+ ['overfare','เก็บค่าโดยสารเกินอัตราที่กำหนด',LAW_LT,'เก็บหลักฐานยอดที่ถูกเรียกเก็บ เส้นทาง และทะเบียนรถ'],
+ ['meter','ไม่ใช้มิเตอร์ / ดัดแปลงมิเตอร์แท็กซี่',LAW_LT,'ถ่ายให้เห็นมิเตอร์ และทะเบียน/ชื่อคนขับที่ติดในรถ'],
+ ['busdrive','พนักงานขับรถโดยสารขับขี่หรือมีพฤติกรรมไม่เหมาะสม',LAW_LT,'บันทึกวิดีโอให้เห็นพฤติกรรม ทะเบียน และเลขข้างรถ'],
+ ['overload','บรรทุกผู้โดยสารเกินจำนวนที่กำหนด',LAW_LT,'ถ่ายให้เห็นจำนวนผู้โดยสารและทะเบียน'],
+ ['other','อื่น ๆ (ระบุเอง)','',''],
+];
+const offName=c=>c.offence==='other'?(c.offenceOther||'อื่น ๆ'):(OFFENCES.find(o=>o[0]===c.offence)?.[1]||'-');
+const offLaw=c=>c.law||(OFFENCES.find(o=>o[0]===c.offence)?.[2]||'');
+const STATUS=[
+ ['draft','ยังไม่แจ้ง'],['submitted','แจ้งแล้ว'],['review','กำลังดำเนินการ'],['closed','คดีสิ้นสุด'],['paid','ผู้ผิดชำระค่าปรับแล้ว'],['received','ได้รับส่วนแบ่งแล้ว'],['rejected','ไม่รับเรื่อง/ยุติ']
+];
+const stName=s=>STATUS.find(x=>x[0]===s)?.[1]||s;
+const VTYPES=['รถยนต์นั่งส่วนบุคคล','รถกระบะ','รถจักรยานยนต์','รถแท็กซี่','รถตู้โดยสาร','รถโดยสารประจำทาง/รถเมล์','รถทัวร์/รถบัส','รถบรรทุก 6 ล้อ','รถบรรทุก 10 ล้อขึ้นไป','รถพ่วง/กึ่งพ่วง','รถสามล้อ/ตุ๊กตุ๊ก','อื่น ๆ'];
+const PROVINCES='กรุงเทพมหานคร กระบี่ กาญจนบุรี กาฬสินธุ์ กำแพงเพชร ขอนแก่น จันทบุรี ฉะเชิงเทรา ชลบุรี ชัยนาท ชัยภูมิ ชุมพร เชียงราย เชียงใหม่ ตรัง ตราด ตาก นครนายก นครปฐม นครพนม นครราชสีมา นครศรีธรรมราช นครสวรรค์ นนทบุรี นราธิวาส น่าน บึงกาฬ บุรีรัมย์ ปทุมธานี ประจวบคีรีขันธ์ ปราจีนบุรี ปัตตานี พระนครศรีอยุธยา พะเยา พังงา พัทลุง พิจิตร พิษณุโลก เพชรบุรี เพชรบูรณ์ แพร่ ภูเก็ต มหาสารคาม มุกดาหาร แม่ฮ่องสอน ยโสธร ยะลา ร้อยเอ็ด ระนอง ระยอง ราชบุรี ลพบุรี ลำปาง ลำพูน เลย ศรีสะเกษ สกลนคร สงขลา สตูล สมุทรปราการ สมุทรสงคราม สมุทรสาคร สระแก้ว สระบุรี สิงห์บุรี สุโขทัย สุพรรณบุรี สุราษฎร์ธานี สุรินทร์ หนองคาย หนองบัวลำภู อ่างทอง อำนาจเจริญ อุดรธานี อุตรดิตถ์ อุทัยธานี อุบลราชธานี'.split(' ');
+const BANKS=['กสิกรไทย','กรุงเทพ','กรุงไทย','ไทยพาณิชย์','กรุงศรีอยุธยา','ทหารไทยธนชาต (ttb)','ออมสิน','ธ.ก.ส.','ยูโอบี','ซีไอเอ็มบี ไทย','เกียรตินาคินภัทร','แลนด์ แอนด์ เฮ้าส์','อาคารสงเคราะห์ (ธอส.)','อิสลามแห่งประเทศไทย','อื่น ๆ'];
+const LINKS={web:'https://recompense.dlt.go.th/',rules:'https://www.dlt.go.th/th/dlt-offence/2449',line:'https://line.me/R/ti/p/@1584dlt',tel:'tel:1584'};
+
+/* ---------- IndexedDB ---------- */
+let db;
+function openDB(){return new Promise((ok,no)=>{const r=indexedDB.open('report1584',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('cases',{keyPath:'id'});const m=d.createObjectStore('media',{keyPath:'id'});m.createIndex('caseId','caseId');d.createObjectStore('kv')};r.onsuccess=()=>ok(db=r.result);r.onerror=()=>no(r.error)})}
+function tx(store,mode,fn){return new Promise((ok,no)=>{const t=db.transaction(store,mode);const s=t.objectStore(store);let res;const q=fn(s);if(q&&'onsuccess' in q)q.onsuccess=()=>res=q.result;t.oncomplete=()=>ok(res);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)})}
+const allCases=()=>tx('cases','readonly',s=>s.getAll());
+const getCase=id=>tx('cases','readonly',s=>s.get(id));
+const putCase=c=>{c.updated=new Date().toISOString();return tx('cases','readwrite',s=>s.put(c))};
+const mediaOf=id=>tx('media','readonly',s=>s.index('caseId').getAll(id));
+const putMedia=m=>tx('media','readwrite',s=>s.put(m));
+const delMedia=id=>tx('media','readwrite',s=>s.delete(id));
+const kvGet=k=>tx('kv','readonly',s=>s.get(k));
+const kvSet=(k,v)=>tx('kv','readwrite',s=>s.put(v,k));
+async function deleteCase(id){const ms=await mediaOf(id);for(const m of ms)await delMedia(m.id);await tx('cases','readwrite',s=>s.delete(id))}
+
+/* ---------- ส่วนแบ่ง ---------- */
+function expectShare(c){const f=Number(c.fine)||0;const p=c.sharePct===''||c.sharePct==null?50:Number(c.sharePct);return Math.round(f*p)/100}
+
+/* ---------- ระบบหน้า ---------- */
+let filter='all', urls=[];
+function freeUrls(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[]}
+function blobUrl(b){const u=URL.createObjectURL(b);urls.push(u);return u}
+function setTab(t){document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t))}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.tab==='list'?'':'#'+b.dataset.tab});
+window.addEventListener('hashchange',route);
+async function route(){freeUrls();window.scrollTo(0,0);const h=location.hash.slice(1);const [v,id]=h.split('/');
+ if(v==='new'){setTab('new');return editView(null)}
+ if(v==='edit'){setTab('');return editView(id)}
+ if(v==='case'){setTab('');return caseView(id)}
+ if(v==='file'){setTab('');return fileView(id)}
+ if(v==='me'){setTab('me');return meView()}
+ setTab('list');return listView()}
+
+/* ---------- รายการเคส ---------- */
+async function listView(){
+ const cs=(await allCases()).sort((a,b)=>(b.when||'').localeCompare(a.when||''));
+ const sum=k=>cs.reduce((n,c)=>n+k(c),0);
+ const pending=sum(c=>['submitted','review','closed','paid'].includes(c.status)&&c.fine?expectShare(c):0);
+ const got=sum(c=>c.status==='received'?Number(c.shareGot)||0:0);
+ const counts=Object.fromEntries(STATUS.map(s=>[s[0],cs.filter(c=>c.status===s[0]).length]));
+ const shown=filter==='all'?cs:cs.filter(c=>c.status===filter);
+ app.innerHTML=`<div class="stats"><div class="stat"><b>${cs.length}</b><span>เคสทั้งหมด</span></div><div class="stat"><b class="money">${baht(pending)}</b><span>รอรับ (บาท)*</span></div><div class="stat"><b class="money" style="color:var(--green)">${baht(got)}</b><span>ได้รับแล้ว (บาท)</span></div></div>
+ <div class="filters"><button data-f="all" class="${filter==='all'?'on':''}">ทั้งหมด ${cs.length}</button>${STATUS.map(s=>counts[s[0]]?`<button data-f="${s[0]}" class="${filter===s[0]?'on':''}">${s[1]} ${counts[s[0]]}</button>`:'').join('')}</div>
+ <div id="list">${shown.length?'':`<div class="empty">${cs.length?'ไม่มีเคสในสถานะนี้':'ยังไม่มีเคส<br>กดปุ่ม <b>＋ บันทึกใหม่</b> ด้านล่าง เพื่อถ่ายรูป/วิดีโอและบันทึกเหตุการณ์'}</div>`}</div>
+ ${cs.length?'<p class="muted">* ยอดรอรับ คำนวณจากค่าปรับที่กรอก × % ส่วนแบ่งของแต่ละเคส เป็นตัวเลขประมาณการ ยอดจริงขึ้นกับหลักเกณฑ์ของกรมการขนส่งทางบก</p>':''}`;
+ app.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;listView()});
+ const list=$('#list');
+ for(const c of shown){const ms=await mediaOf(c.id);const first=ms.find(m=>m.type.startsWith('image/'))||ms[0];
+  const el=document.createElement('button');el.className='case';el.onclick=()=>location.hash='#case/'+c.id;
+  let th='<div class="thumb">ไม่มีรูป</div>';
+  if(first){const u=blobUrl(first.blob);th=first.type.startsWith('image/')?`<div class="thumb" style="background-image:url('${u}')"></div>`:`<div class="thumb"><video src="${u}#t=0.5" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video></div>`}
+  el.innerHTML=`${th}<div class="info"><div class="row spread"><span class="plate">${esc(c.plate||'ไม่ทราบทะเบียน')} ${esc(c.plateProv||'')}</span><span class="badge s-${c.status}">${stName(c.status)}</span></div><div class="off">${esc(offName(c))}</div><div class="muted">${thShort(c.when)} ${c.when?thTime(c.when):''} · ${ms.length} ไฟล์${c.fine?` · ค่าปรับ ${baht(c.fine)}`:''}</div></div>`;
+  list.append(el)}
+}
+
+/* ---------- ฟอร์มบันทึก/แก้ไข ---------- */
+let pendingFiles=[], removedMedia=[];
+async function editView(id){
+ pendingFiles=[];removedMedia=[];
+ const c=id?await getCase(id):{id:uid(),created:new Date().toISOString(),status:'draft',when:localDT(),sharePct:50,history:[]};
+ if(!c){location.hash='';return}
+ const ms=id?await mediaOf(id):[];
+ app.innerHTML=`<form id="f" class="card"><h2>${id?'แก้ไขเคส':'บันทึกการกระทำผิด'}</h2>
+ <h3>1. หลักฐาน (รูป/วิดีโอ)</h3><p class="muted">ต้องเห็นการกระทำผิด เลขทะเบียน และตัวรถชัดเจน กรมแนะนำวิดีโอ .mp4</p>
+ <div class="pick"><label>📷 ถ่ายรูป<input type="file" accept="image/*" capture="environment" multiple id="inPhoto"></label><label>🎥 ถ่ายวิดีโอ<input type="file" accept="video/*" capture="environment" id="inVideo"></label><label>🖼️ เลือกจากคลัง<input type="file" accept="image/*,video/*" multiple id="inLib"></label></div>
+ <div class="media" id="mediaBox"></div><p class="muted" id="mediaNote"></p>
+ <h3>2. ความผิดที่พบ</h3>
+ <label>ประเภทความผิด<select id="offence" required><option value="">— เลือก —</option>${OFFENCES.map(o=>`<option value="${o[0]}" ${c.offence===o[0]?'selected':''}>${esc(o[1])}</option>`).join('')}</select></label>
+ <label id="otherBox" ${c.offence==='other'?'':'hidden'}>ระบุความผิด<input id="offenceOther" value="${esc(c.offenceOther)}"></label>
+ <div id="offTip" class="hint" hidden></div>
+ <label>กฎหมาย <small>(เติมให้อัตโนมัติ แก้ได้)</small><select id="law"><option value="">—</option><option ${c.law===LAW_CAR?'selected':''}>${LAW_CAR}</option><option ${c.law===LAW_LT?'selected':''}>${LAW_LT}</option></select></label>
+ <label>รายละเอียดเหตุการณ์<textarea id="desc" placeholder="เช่น รถบรรทุก 10 ล้อ ปล่อยควันดำต่อเนื่องขณะออกตัวจากไฟแดง">${esc(c.desc)}</textarea></label>
+ <h3>3. รถที่กระทำผิด</h3>
+ <div class="two"><label>เลขทะเบียน<input id="plate" value="${esc(c.plate)}" placeholder="เช่น 1กข 1234" autocomplete="off"></label><label>จังหวัดป้ายทะเบียน<input id="plateProv" list="provs" value="${esc(c.plateProv)}" autocomplete="off"></label></div>
+ <div class="two"><label>ประเภทรถ<select id="vtype"><option value="">—</option>${VTYPES.map(v=>`<option ${c.vtype===v?'selected':''}>${v}</option>`).join('')}</select></label><label>สี / ยี่ห้อ / รุ่น<input id="vdesc" value="${esc(c.vdesc)}" placeholder="เช่น ขาว ISUZU"></label></div>
+ <label>เลขข้างรถ / สายรถ / ชื่อบริษัท <small>(ถ้าเป็นรถโดยสาร)</small><input id="vextra" value="${esc(c.vextra)}"></label>
+ <h3>4. วัน เวลา สถานที่</h3>
+ <label>วันและเวลาเกิดเหตุ<input type="datetime-local" id="when" value="${esc(c.when)}" required></label>
+ <label>สถานที่เกิดเหตุ<textarea id="place" style="min-height:60px" placeholder="เช่น ถนนเพชรเกษม ขาเข้า หน้าตลาด... ต.  อ.  จ.">${esc(c.place)}</textarea></label>
+ <label>จังหวัดที่เกิดเหตุ<input id="placeProv" list="provs" value="${esc(c.placeProv)}" autocomplete="off"></label>
+ <div class="row" style="margin-top:8px"><button type="button" class="btn" id="gps">📍 ใช้ตำแหน่งปัจจุบัน</button><span class="muted" id="gpsTxt">${c.lat?`${c.lat}, ${c.lng}`:''}</span></div>
+ <datalist id="provs">${PROVINCES.map(p=>`<option value="${p}">`).join('')}</datalist>
+ <button class="btn main full" type="submit">💾 บันทึก</button>
+ ${id?'<button type="button" class="btn full ghost" onclick="history.back()">ยกเลิก</button>':''}
+ </form>`;
+ const f=$('#f');
+ const tip=()=>{const o=OFFENCES.find(o=>o[0]===f.offence.value);$('#otherBox').hidden=f.offence.value!=='other';$('#offTip').hidden=!o||!o[3];if(o&&o[3])$('#offTip').textContent='💡 '+o[3];if(o&&!f.law.value&&(o[2]===LAW_CAR||o[2]===LAW_LT))f.law.value=o[2]};
+ f.offence.onchange=tip;tip();
+ const box=$('#mediaBox');
+ const draw=()=>{freeUrls();box.innerHTML='';
+  const items=[...ms.filter(m=>!removedMedia.includes(m.id)).map(m=>({id:m.id,type:m.type,name:m.name,blob:m.blob,saved:true})),...pendingFiles];
+  items.forEach(m=>{const u=blobUrl(m.blob);const fig=document.createElement('figure');fig.innerHTML=(m.type.startsWith('video/')?`<video src="${u}#t=0.5" muted playsinline preload="metadata"></video>`:`<img src="${u}" alt="">`)+`<figcaption>${m.type.startsWith('video/')?'🎥 ':''}${esc(m.name)}</figcaption><button type="button" class="x" aria-label="ลบ">×</button>`;
+   fig.querySelector('.x').onclick=()=>{if(m.saved)removedMedia.push(m.id);else pendingFiles=pendingFiles.filter(p=>p!==m);draw()};box.append(fig)});
+  const vids=items.filter(m=>m.type.startsWith('video/'));const nonMp4=vids.some(m=>m.type!=='video/mp4');
+  $('#mediaNote').textContent=items.length?`${items.length} ไฟล์`+(nonMp4?' · มีวิดีโอที่ไม่ใช่ .mp4 (เช่น .mov จาก iPhone) ถ้าเว็บกรมไม่รับ ให้แปลงเป็น .mp4 ก่อนส่ง':''):'';
+ };draw();
+ const add=async files=>{for(const file of files){pendingFiles.push({id:uid(),type:file.type||'application/octet-stream',name:file.name||'file',size:file.size,blob:file,taken:file.lastModified?new Date(file.lastModified).toISOString():null});
+   if(!id&&pendingFiles.length===1&&file.lastModified&&Date.now()-file.lastModified>5*60e3){f.when.value=localDT(new Date(file.lastModified));toast('ตั้งเวลาเกิดเหตุตามเวลาของไฟล์แล้ว')}}draw()};
+ ['inPhoto','inVideo','inLib'].forEach(i=>$('#'+i).onchange=e=>{add([...e.target.files]);e.target.value=''});
+ $('#gps').onclick=()=>{if(!navigator.geolocation)return toast('เครื่องนี้ไม่รองรับ GPS');$('#gpsTxt').textContent='กำลังหาตำแหน่ง…';
+  navigator.geolocation.getCurrentPosition(p=>{c.lat=+p.coords.latitude.toFixed(6);c.lng=+p.coords.longitude.toFixed(6);c.acc=Math.round(p.coords.accuracy);$('#gpsTxt').innerHTML=`${c.lat}, ${c.lng} (±${c.acc} ม.) <a href="https://maps.google.com/?q=${c.lat},${c.lng}" target="_blank" rel="noopener">ดูแผนที่</a>`},
+  e=>{$('#gpsTxt').textContent='หาตำแหน่งไม่ได้: '+(e.code===1?'ไม่ได้อนุญาตตำแหน่ง':e.message)},{enableHighAccuracy:true,timeout:20000})};
+ f.onsubmit=async e=>{e.preventDefault();
+  ['offence','offenceOther','law','desc','plate','plateProv','vtype','vdesc','vextra','when','place','placeProv'].forEach(k=>c[k]=f[k].value.trim());
+  c.plate=c.plate.replace(/\s+/g,' ');
+  if(!c.history.length)c.history.push({t:new Date().toISOString(),status:'draft'});
+  try{await putCase(c);for(const m of pendingFiles)await putMedia({id:m.id,caseId:c.id,type:m.type,name:m.name,size:m.size,blob:m.blob,taken:m.taken});for(const r of removedMedia)await delMedia(r);
+   pendingFiles=[];toast('บันทึกแล้ว');location.hash='#case/'+c.id}
+  catch(err){alert('บันทึกไม่สำเร็จ: '+err.message+'\nพื้นที่ในเครื่องอาจเต็ม ลองลดจำนวน/ขนาดวิดีโอ')}};
+}
+
+/* ---------- รายละเอียดเคส ---------- */
+async function caseView(id){
+ const c=await getCase(id);if(!c){location.hash='';return}
+ const ms=await mediaOf(id);
+ const idx=STATUS.findIndex(s=>s[0]===c.status);
+ const flow=STATUS.filter(s=>s[0]!=='rejected');
+ const miss=[];if(!ms.length)miss.push('รูป/วิดีโอหลักฐาน');if(!c.plate)miss.push('เลขทะเบียน');if(!c.offence)miss.push('ประเภทความผิด');if(!c.place&&!c.lat)miss.push('สถานที่');
+ app.innerHTML=`<div class="card"><div class="row spread"><h2 style="margin:0">${esc(c.plate||'ไม่ทราบทะเบียน')} ${esc(c.plateProv||'')}</h2><span class="badge s-${c.status}">${stName(c.status)}</span></div>
+ <div class="steps">${c.status==='rejected'?'<span class="now">ไม่รับเรื่อง/ยุติ</span>':flow.map((s,i)=>`<span class="${i<idx?'done':i===idx?'now':''}">${s[1]}</span>`).join('')}</div>
+ <p><b>${esc(offName(c))}</b></p><p class="muted">${esc(offLaw(c))}</p>
+ ${c.desc?`<p>${esc(c.desc)}</p>`:''}
+ <p>🗓️ ${thDate(c.when)} เวลา ${thTime(c.when)}</p>
+ <p>📍 ${esc(c.place||'-')}${c.placeProv?' จ.'+esc(c.placeProv):''}${c.lat?`<br><a href="https://maps.google.com/?q=${c.lat},${c.lng}" target="_blank" rel="noopener">${c.lat}, ${c.lng}</a>`:''}</p>
+ <p>🚗 ${esc([c.vtype,c.vdesc,c.vextra].filter(Boolean).join(' · ')||'-')}</p>
+ <div class="media" id="mb"></div>
+ ${miss.length?`<div class="hint">ยังขาด: ${miss.join(', ')}</div>`:''}
+ <div class="row" style="margin-top:12px"><button class="btn main" onclick="location.hash='#file/${c.id}'">📨 เตรียมข้อมูลแจ้งเรื่อง</button><button class="btn" onclick="location.hash='#edit/${c.id}'">✏️ แก้ไข</button></div></div>
+ <form class="card" id="st"><h2>สถานะและส่วนแบ่ง</h2>
+ <label>สถานะ<select id="status">${STATUS.map(s=>`<option value="${s[0]}" ${c.status===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select></label>
+ <div class="two"><label>วันที่แจ้ง<input type="date" id="submittedAt" value="${esc(c.submittedAt)}"></label><label>ช่องทางที่แจ้ง<select id="channel">${['','เว็บไซต์ recompense.dlt.go.th','สายด่วน 1584','LINE @1584DLT','สำนักงานขนส่งจังหวัด'].map(x=>`<option ${c.channel===x?'selected':''}>${x}</option>`).join('')}</select></label></div>
+ <label>เลขที่รับเรื่อง / เลขอ้างอิง<input id="refNo" value="${esc(c.refNo)}"></label>
+ <div class="two"><label>ค่าปรับ (บาท)<input type="number" inputmode="decimal" min="0" step="any" id="fine" value="${esc(c.fine)}"></label><label>ส่วนแบ่ง (%)<input type="number" inputmode="decimal" min="0" max="100" step="any" id="sharePct" value="${esc(c.sharePct??50)}"></label></div>
+ <p class="muted">คาดว่าจะได้รับ <b class="money" id="exp">${baht(expectShare(c))}</b> บาท (ประมาณการ ยอดจริงตามหลักเกณฑ์ของกรม)</p>
+ <div class="two"><label>ได้รับจริง (บาท)<input type="number" inputmode="decimal" min="0" step="any" id="shareGot" value="${esc(c.shareGot)}"></label><label>วันที่ได้รับเงิน<input type="date" id="shareDate" value="${esc(c.shareDate)}"></label></div>
+ <label>บันทึกเพิ่มเติม<textarea id="note" style="min-height:60px">${esc(c.note)}</textarea></label>
+ <button class="btn main full">บันทึกสถานะ</button>
+ ${(c.history||[]).length?`<details style="margin-top:10px"><summary class="muted">ประวัติสถานะ</summary>${c.history.map(h=>`<div class="muted">${thShort(h.t)} ${thTime(h.t)} · ${stName(h.status)}</div>`).join('')}</details>`:''}
+ </form>
+ <button class="btn danger full" id="del">ลบเคสนี้</button>`;
+ drawMedia($('#mb'),ms);
+ const st=$('#st');
+ const calc=()=>$('#exp').textContent=baht(expectShare({fine:st.fine.value,sharePct:st.sharePct.value}));
+ st.fine.oninput=st.sharePct.oninput=calc;
+ st.status.onchange=()=>{if(st.status.value==='submitted'&&!st.submittedAt.value)st.submittedAt.value=localDT().slice(0,10);if(st.status.value==='received'&&!st.shareDate.value)st.shareDate.value=localDT().slice(0,10);if(st.status.value==='received'&&!st.shareGot.value&&st.fine.value)st.shareGot.value=expectShare({fine:st.fine.value,sharePct:st.sharePct.value})};
+ st.onsubmit=async e=>{e.preventDefault();const old=c.status;['status','submittedAt','channel','refNo','fine','sharePct','shareGot','shareDate','note'].forEach(k=>c[k]=st[k].value.trim());
+  if(old!==c.status)(c.history=c.history||[]).push({t:new Date().toISOString(),status:c.status});await putCase(c);toast('บันทึกสถานะแล้ว');caseView(id)};
+ $('#del').onclick=async()=>{if(!confirm('ลบเคสนี้และรูป/วิดีโอทั้งหมดของเคส? กู้คืนไม่ได้'))return;await deleteCase(id);toast('ลบแล้ว');location.hash=''};
+}
+function drawMedia(box,ms){ms.forEach(m=>{const u=blobUrl(m.blob);const fig=document.createElement('figure');fig.style.cursor='pointer';
+ fig.innerHTML=(m.type.startsWith('video/')?`<video src="${u}#t=0.5" muted playsinline preload="metadata"></video>`:`<img src="${u}" alt="">`)+`<figcaption>${m.type.startsWith('video/')?'🎥 ':''}${esc(m.name)}</figcaption>`;
+ fig.onclick=()=>{$('#dlgBody').innerHTML=(m.type.startsWith('video/')?`<video class="viewer" src="${u}" controls playsinline autoplay></video>`:`<img class="viewer" src="${u}" alt="">`)+`<p class="muted">${esc(m.name)} · ${(m.size/1048576).toFixed(1)} MB${m.taken?' · '+thShort(m.taken)+' '+thTime(m.taken):''}</p><div class="row"><a class="btn sm" href="${u}" download="${esc(m.name)}">⬇️ บันทึกไฟล์</a></div>`;dlg.showModal()};
+ box.append(fig)})}
+dlg.addEventListener('close',()=>{const v=dlg.querySelector('video');if(v)v.pause()});
+
+/* ---------- เตรียมข้อมูลแจ้งเรื่อง ---------- */
+async function fileView(id){
+ const c=await getCase(id);if(!c){location.hash='';return}
+ const ms=await mediaOf(id);const me=await kvGet('me')||{};
+ const loc=[c.place,c.placeProv?'จ.'+c.placeProv:''].filter(Boolean).join(' ');
+ const fields=[
+  ['ประเภทความผิด',offName(c)],['กฎหมาย',offLaw(c)],['เลขทะเบียน',c.plate],['จังหวัดทะเบียน',c.plateProv],['ประเภทรถ',[c.vtype,c.vdesc].filter(Boolean).join(' ')],['เลขข้างรถ/สาย',c.vextra],
+  ['วันที่เกิดเหตุ',thDate(c.when)],['เวลา',thTime(c.when)],['สถานที่',loc],['พิกัด GPS',c.lat?`${c.lat}, ${c.lng}`:''],['ลิงก์แผนที่',c.lat?`https://maps.google.com/?q=${c.lat},${c.lng}`:''],['รายละเอียด',c.desc]].filter(x=>x[1]);
+ const mine=[['ชื่อ-นามสกุล',me.name],['เลขบัตรประชาชน',me.idcard],['เบอร์โทร',me.phone],['อีเมล',me.email],['ที่อยู่',me.addr],['ธนาคาร',me.bank],['ชื่อบัญชี',me.accName],['เลขบัญชี',me.accNo]].filter(x=>x[1]);
+ const summary=`แจ้งเบาะแสการกระทำความผิด\n`+fields.filter(f=>f[0]!=='ลิงก์แผนที่'||true).map(f=>`${f[0]}: ${f[1]}`).join('\n')+`\nหลักฐาน: ${ms.length} ไฟล์ (รูป ${ms.filter(m=>m.type.startsWith('image/')).length} / วิดีโอ ${ms.filter(m=>m.type.startsWith('video/')).length})`;
+ const line=(k,v)=>`<div class="copyline"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span><button class="btn sm" data-copy="${esc(v)}">คัดลอก</button></div>`;
+ app.innerHTML=`<div class="card"><h2>📨 เตรียมข้อมูลแจ้งเรื่อง</h2>
+ <p class="muted">แอปนี้ไม่ได้ส่งข้อมูลให้กรมเอง ให้เปิดเว็บหรือช่องทางของกรม แล้วคัดลอกข้อมูลด้านล่างไปกรอก แนบไฟล์หลักฐาน แล้วกลับมาบันทึกเลขที่รับเรื่อง</p>
+ <div class="row" style="margin-top:10px"><a class="btn main" href="${LINKS.web}" target="_blank" rel="noopener">🌐 เว็บ recompense.dlt.go.th</a><a class="btn" href="${LINKS.tel}">📞 1584</a><a class="btn" href="${LINKS.line}" target="_blank" rel="noopener">💬 LINE @1584DLT</a></div>
+ <h3>ตรวจหลักฐานก่อนส่ง</h3>
+ ${['เห็นการกระทำความผิดชัดเจน','เห็นเลขทะเบียนรถอ่านออก','เห็นตัวรถ (สี/ยี่ห้อ/ประเภท) ชัดเจน','ระบุวัน เวลา และสถานที่ครบ','วิดีโอเป็น .mp4 (ถ้าเว็บกำหนด)'].map((t,i)=>`<label class="check"><input type="checkbox" data-ck="${i}" ${(c.checks||[])[i]?'checked':''}> ${t}</label>`).join('')}
+ </div>
+ <div class="card"><div class="row spread"><h2 style="margin:0">ข้อมูลเหตุการณ์</h2><button class="btn sm" data-copy="${esc(summary)}">คัดลอกทั้งหมด</button></div>${fields.map(f=>line(f[0],f[1])).join('')}</div>
+ <div class="card"><h2>ไฟล์หลักฐาน (${ms.length})</h2><div class="media" id="mb"></div>
+ <div class="row" style="margin-top:10px">${navigator.canShare?'<button class="btn" id="share">📤 แชร์ไฟล์ทั้งหมด</button>':''}<button class="btn" id="dl">⬇️ บันทึกไฟล์ลงเครื่อง</button></div>
+ <p class="muted">แตะรูปเพื่อดูขนาดเต็มหรือบันทึกทีละไฟล์ ถ้าเว็บให้แนบไฟล์ ให้เลือกจากคลังรูปหรือโฟลเดอร์ดาวน์โหลด</p></div>
+ <div class="card"><div class="row spread"><h2 style="margin:0">ข้อมูลผู้แจ้ง</h2><a class="btn sm" href="#me">แก้ไข</a></div>${mine.length?mine.map(f=>line(f[0],f[1])).join(''):'<p class="muted">ยังไม่ได้กรอกข้อมูลผู้แจ้ง กด "แก้ไข" เพื่อกรอกครั้งเดียว ใช้ได้ทุกเคส</p>'}
+ <p class="muted">🔒 ข้อมูลนี้เก็บในเครื่องนี้เท่านั้น กรมการขนส่งทางบกจะเก็บข้อมูลผู้แจ้งเป็นความลับ</p></div>
+ <div class="card"><h2>แจ้งเรียบร้อยแล้ว?</h2><label>เลขที่รับเรื่อง / เลขอ้างอิง<input id="refNo" value="${esc(c.refNo)}"></label><label>ช่องทาง<select id="channel">${['เว็บไซต์ recompense.dlt.go.th','สายด่วน 1584','LINE @1584DLT','สำนักงานขนส่งจังหวัด'].map(x=>`<option ${c.channel===x?'selected':''}>${x}</option>`).join('')}</select></label><button class="btn main full" id="done">✅ บันทึกว่าแจ้งแล้ว</button>
+ <button class="btn ghost full" onclick="location.hash='#case/${c.id}'">กลับไปหน้าเคส</button></div>`;
+ drawMedia($('#mb'),ms);
+ app.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy));
+ app.querySelectorAll('[data-ck]').forEach(b=>b.onchange=async()=>{c.checks=[...app.querySelectorAll('[data-ck]')].map(x=>x.checked);await putCase(c)});
+ const files=()=>ms.map(m=>new File([m.blob],m.name,{type:m.type}));
+ if($('#share'))$('#share').onclick=async()=>{const fs=files();if(!fs.length)return toast('ไม่มีไฟล์');if(!navigator.canShare({files:fs}))return toast('เครื่องนี้แชร์ไฟล์ชนิดนี้ไม่ได้');try{await navigator.share({files:fs,text:summary})}catch(e){}};
+ $('#dl').onclick=()=>{ms.forEach((m,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=blobUrl(m.blob);a.download=m.name;document.body.append(a);a.click();a.remove()},i*400))};
+ $('#done').onclick=async()=>{c.refNo=$('#refNo').value.trim();c.channel=$('#channel').value;if(c.status==='draft'){c.status='submitted';(c.history=c.history||[]).push({t:new Date().toISOString(),status:'submitted'})}if(!c.submittedAt)c.submittedAt=localDT().slice(0,10);await putCase(c);toast('บันทึกว่าแจ้งแล้ว');location.hash='#case/'+c.id};
+}
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}toast('คัดลอกแล้ว')}
+
+/* ---------- ผู้แจ้ง / ตั้งค่า ---------- */
+async function meView(){
+ const me=await kvGet('me')||{};
+ const est=navigator.storage?.estimate?await navigator.storage.estimate():null;
+ app.innerHTML=`<form class="card" id="mf"><h2>ข้อมูลผู้แจ้ง</h2><p class="muted">🔒 เก็บในเครื่องนี้เท่านั้น ไม่ส่งไปที่ใด ใช้สำหรับคัดลอกไปกรอกตอนแจ้งเรื่องและรับโอนเงินส่วนแบ่ง</p>
+ <label>ชื่อ-นามสกุล<input id="name" value="${esc(me.name)}" autocomplete="name"></label>
+ <label>เลขบัตรประชาชน <small>(ถ้าเว็บขอ)</small><input id="idcard" value="${esc(me.idcard)}" inputmode="numeric" maxlength="17"></label>
+ <div class="two"><label>เบอร์โทรศัพท์<input id="phone" type="tel" value="${esc(me.phone)}" autocomplete="tel"></label><label>อีเมล<input id="email" type="email" value="${esc(me.email)}" autocomplete="email"></label></div>
+ <label>ที่อยู่<textarea id="addr" style="min-height:60px">${esc(me.addr)}</textarea></label>
+ <h3>บัญชีรับเงินส่วนแบ่ง</h3>
+ <label>ธนาคาร<select id="bank"><option value="">—</option>${BANKS.map(b=>`<option ${me.bank===b?'selected':''}>${b}</option>`).join('')}</select></label>
+ <div class="two"><label>ชื่อบัญชี<input id="accName" value="${esc(me.accName)}"></label><label>เลขที่บัญชี<input id="accNo" value="${esc(me.accNo)}" inputmode="numeric"></label></div>
+ <button class="btn main full">บันทึกข้อมูลผู้แจ้ง</button></form>
+ <div class="card"><h2>ช่องทางแจ้งของกรมการขนส่งทางบก</h2>
+ <div class="row"><a class="btn" href="${LINKS.web}" target="_blank" rel="noopener">🌐 recompense.dlt.go.th</a><a class="btn" href="${LINKS.rules}" target="_blank" rel="noopener">📘 หลักเกณฑ์</a><a class="btn" href="${LINKS.tel}">📞 1584</a><a class="btn" href="${LINKS.line}" target="_blank" rel="noopener">💬 LINE @1584DLT</a></div>
+ <p class="muted">ส่วนแบ่งค่าปรับจ่ายเมื่อคดีสิ้นสุดและผู้กระทำผิดชำระค่าปรับแล้ว ตามหลักเกณฑ์ที่กรมประกาศ (เช่น สูงสุด 50% หลังหักนำส่งรายได้แผ่นดิน) ตรวจหลักเกณฑ์ล่าสุดที่เว็บของกรม</p></div>
+ <div class="card"><h2>สำรองข้อมูล</h2><p class="muted">ข้อมูลอยู่ในเบราว์เซอร์ของเครื่องนี้ ถ้าล้างข้อมูลเบราว์เซอร์หรือเปลี่ยนเครื่อง ข้อมูลจะหาย ควรสำรองเป็นระยะ${est?` · ใช้พื้นที่ ${(est.usage/1048576).toFixed(1)} MB`:''}</p>
+ <div class="row"><button class="btn" id="exp1">⬇️ สำรองข้อมูล (ไม่รวมรูป/วิดีโอ)</button><button class="btn" id="exp2">⬇️ สำรองทั้งหมด (รวมไฟล์)</button><label class="btn" style="margin:0">⬆️ นำเข้าไฟล์สำรอง<input type="file" accept=".json,application/json" id="imp" hidden></label></div></div>
+ <p class="muted" style="text-align:center">แจ้งเบาะแส 1584 เวอร์ชัน ${VERSION} · แอปส่วนตัว ไม่ใช่แอปของกรมการขนส่งทางบก</p>`;
+ const mf=$('#mf');mf.onsubmit=async e=>{e.preventDefault();const v={};['name','idcard','phone','email','addr','bank','accName','accNo'].forEach(k=>v[k]=mf[k].value.trim());await kvSet('me',v);toast('บันทึกแล้ว')};
+ $('#exp1').onclick=()=>backup(false);$('#exp2').onclick=()=>backup(true);
+ $('#imp').onchange=e=>{const f=e.target.files[0];if(f)restore(f);e.target.value=''};
+}
+const b64=blob=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(blob)});
+async function backup(withMedia){
+ toast('กำลังเตรียมไฟล์…');
+ const cases=await allCases();const media=[];
+ if(withMedia){for(const c of cases)for(const m of await mediaOf(c.id))media.push({id:m.id,caseId:m.caseId,type:m.type,name:m.name,size:m.size,taken:m.taken,data:await b64(m.blob)})}
+ const data={app:'report1584',version:VERSION,exported:new Date().toISOString(),me:await kvGet('me')||{},cases,media};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download=`report1584-backup-${localDT().slice(0,10)}${withMedia?'-full':''}.json`;document.body.append(a);a.click();a.remove();
+}
+async function restore(file){
+ let d;try{d=JSON.parse(await file.text())}catch(e){return alert('ไฟล์ไม่ถูกต้อง')}
+ if(d.app!=='report1584')return alert('ไม่ใช่ไฟล์สำรองของแอปนี้');
+ if(!confirm(`นำเข้า ${d.cases.length} เคส${d.media?.length?` และ ${d.media.length} ไฟล์`:''}? เคสที่มีอยู่แล้วจะถูกแทนที่ด้วยข้อมูลในไฟล์`))return;
+ for(const c of d.cases)await tx('cases','readwrite',s=>s.put(c));
+ for(const m of d.media||[]){const blob=await (await fetch(m.data)).blob();await putMedia({id:m.id,caseId:m.caseId,type:m.type,name:m.name,size:m.size,taken:m.taken,blob})}
+ if(d.me&&Object.keys(d.me).length&&confirm('นำเข้าข้อมูลผู้แจ้งด้วยไหม?'))await kvSet('me',d.me);
+ toast('นำเข้าแล้ว');location.hash='';route();
+}
+
+/* ---------- เริ่ม ---------- */
+openDB().then(()=>{route();if(navigator.storage?.persist)navigator.storage.persist()}).catch(e=>app.innerHTML=`<div class="card">เปิดฐานข้อมูลไม่ได้: ${esc(e.message)}</div>`);
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{scope:'./'});
+</script></body></html>
